@@ -1,0 +1,11 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install ".[dev]"
+    - ruff check .
+    - ruff format --check .
+    - pytest -q
